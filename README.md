@@ -45,7 +45,8 @@ Sessions are unique per date, day, and mode, so gym and home progress never mix.
 ## The coach
 
 Set `GEMINI_API_KEY` in `.env.local` (or in Vercel). Get a key at
-https://aistudio.google.com/apikey. Gemini keys start with `AIza`.
+https://aistudio.google.com/apikey. New keys start with `AQ.`. The app uses `gemini-3.5-flash-lite`;
+change it with `GEMINI_MODEL` if Google retires that name.
 
 The coach receives a small snapshot of your real data: mode, schedule, streak, recent sessions, and
 best reps. It answers in short sentences and follows the app safety rules.

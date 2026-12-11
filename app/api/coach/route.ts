@@ -122,12 +122,13 @@ export async function POST(request: Request) {
     const snapshot = await dataSnapshot();
     const ai = new GoogleGenAI({ apiKey });
     const result = await ai.models.generateContent({
-      model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+      model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
       contents: messages,
       config: {
         systemInstruction: `${SYSTEM}\n\nUSER DATA (live, from the database):\n${snapshot}`,
         temperature: 0.6,
-        maxOutputTokens: 400,
+        // Gemini 3 models spend part of the budget on thinking, so leave headroom.
+        maxOutputTokens: 1200,
       },
     });
 
@@ -140,6 +141,15 @@ export async function POST(request: Request) {
     console.error("[coach]", error);
     const status = (error as { status?: number }).status ?? 500;
     const message = error instanceof Error ? error.message : "";
+    if (message.includes("no longer available")) {
+      return NextResponse.json(
+        {
+          error:
+            "This Gemini model is retired for new keys. Set GEMINI_MODEL to gemini-3.5-flash-lite or newer.",
+        },
+        { status: 502 },
+      );
+    }
     if (message.includes("free tier is not available")) {
       return NextResponse.json(
         {

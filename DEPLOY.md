@@ -118,7 +118,8 @@ no free Gemini tier. Fix one of these:
 - Turn on billing for the project at https://aistudio.google.com/billing (Gemini 2.5 Flash is cheap).
 - Create a key in a project that still has the free tier and use that key.
 
-You can change the model with the `GEMINI_MODEL` variable (default `gemini-2.5-flash`).
+The app uses `gemini-3.5-flash-lite`. Google retires old model names for new keys. If you see
+"model is no longer available", set `GEMINI_MODEL` to a current name.
 
 ## 7. Check after deploy
 
