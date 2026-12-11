@@ -1,0 +1,14 @@
+node_modules
+.next
+.env
+.env.local
+data/
+next-env.d.ts
+*.tsbuildinfo
+*.log
+.DS_Store
+.vercel
+# Videos are hosted outside git (Google Drive, R2). Posters stay.
+public/videos/*.mp4
+.freebuff
+shots/

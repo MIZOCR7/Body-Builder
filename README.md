@@ -1,0 +1,93 @@
+# GYM COMPANION
+
+A personal fitness companion for safe, steady strength training. Dark, fast, and built for a phone.
+It keeps your progress, plays short reference videos, and answers questions with a built-in coach.
+
+## What is inside
+
+- **Dashboard** — today's workout, big start button, weekly schedule, totals, rest-day indicator, Gym/Home switch.
+- **Workout plan** — Push, Pull, Legs & Core, each with a gym and a home version.
+- **Workout tracker** — mark sets done, record reps and load, add a note, finish and save the session.
+- **Exercise library** — 30 exercises with a video, form cues, mistakes, safety notes, and search plus filters.
+- **Progress** — weekly bars, a 12-week grid, best reps per exercise, notes, and expandable session history.
+- **Learn & safety** — warm-up, technique, breathing, recovery, sleep and food, progression, and pain signals.
+- **Coach** — floating Gemini assistant with voice input and spoken answers. It reads your saved data.
+
+## Start it
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. To use another port:
+
+```bash
+npm run dev -- --hostname 127.0.0.1 --port 3100
+```
+
+Production build:
+
+```bash
+npm run build
+npm start
+```
+
+## Your data
+
+- **On your computer:** SQLite at `data/gym-companion.db`. The app creates it on the first run.
+- **On Vercel:** Turso (hosted SQLite). Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`, and the app
+  switches driver automatically. See [DEPLOY.md](DEPLOY.md).
+
+Sessions are unique per date, day, and mode, so gym and home progress never mix.
+
+## The coach
+
+Set `GEMINI_API_KEY` in `.env.local` (or in Vercel). Get a key at
+https://aistudio.google.com/apikey. Gemini keys start with `AIza`.
+
+The coach receives a small snapshot of your real data: mode, schedule, streak, recent sessions, and
+best reps. It answers in short sentences and follows the app safety rules.
+
+> A key pasted into a chat is public. Replace it.
+
+## Videos
+
+Each exercise plays a short MP4. The list is `lib/video-manifest.json`.
+
+- **Local (development):** files in `public/videos/`, downloaded with yt-dlp.
+- **Hosted:** add URLs to `lib/video-links.json`, or set `NEXT_PUBLIC_VIDEO_BASE` to a folder of
+  `<slug>.mp4` files. A normal Google Drive share link works in `video-links.json`.
+
+MP4 files are ignored by git. Posters (`public/videos/posters/`) are committed.
+
+Download or refresh all clips:
+
+```bash
+node scripts/fetch-videos.mjs
+```
+
+One clip:
+
+```bash
+node scripts/fetch-videos.mjs --only=goblet-squat
+```
+
+The script needs `yt-dlp` and `ffmpeg` on your PATH. It refuses files above 100 MB, skips shorts and
+compilations, and prefers beginner "proper form" tutorials. If a clip is missing, the app shows a
+search link instead of a fake player.
+
+> **Personal use:** the clips belong to their creators. Keep the repository private.
+
+## Update exercises
+
+1. Edit `lib/exercises.ts`: name, muscles, sets, reps, resistance, cues, mistakes, safety notes.
+2. Add its clip with `node scripts/fetch-videos.mjs --only=<slug>`, or add a link in
+   `lib/video-links.json`.
+3. Run `npm run build`.
+
+## Safety
+
+The plan is beginner friendly: light resistance, 1–2 sets per exercise, no failure, no maximum lifts,
+and rest days between sessions. Resistance exercises need an adult or a qualified coach with you.
+The app gives general education, not medical advice.

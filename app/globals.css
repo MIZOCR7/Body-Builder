@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #070809;
+  --color-panel: #0f1114;
+  --color-panel2: #14171b;
+  --color-line: #23272d;
+  --color-accent: #c9f24a;
+  --color-accent-dim: #9dbf35;
+  --color-ember: #ff8a5c;
+  --color-sky: #7dd3fc;
+  --color-text: #f3f5ef;
+  --color-muted: #9aa3a9;
+
+  --font-display: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Phones get larger base type and larger touch targets. */
+@media (max-width: 640px) {
+  html {
+    font-size: 17px;
+  }
+  .btn {
+    min-height: 48px;
+    padding: 0.8rem 1.35rem;
+  }
+  .btn-sm {
+    min-height: 42px;
+    padding: 0.55rem 1rem;
+  }
+  .field {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  .chip {
+    padding: 0.3rem 0.75rem;
+  }
+  /* Room for the bottom tab bar and the phone's home indicator. */
+  body {
+    padding-bottom: calc(4.6rem + env(safe-area-inset-bottom));
+  }
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background:
+    radial-gradient(1100px 600px at 12% -8%, rgba(201, 242, 74, 0.09), transparent 60%),
+    radial-gradient(900px 520px at 92% 4%, rgba(125, 211, 252, 0.05), transparent 60%),
+    #070809;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(201, 242, 74, 0.28);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0b0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #262b31;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #394047;
+}
+
+/* Custom classes sit in the components layer so Tailwind utilities can override them. */
+@layer components {
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* ── surfaces ─────────────────────────────── */
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  /* Grid and flex children must be allowed to shrink on narrow screens. */
+  min-width: 0;
+}
+
+.card-hover {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(201, 242, 74, 0.35);
+  box-shadow: 0 24px 60px -40px rgba(201, 242, 74, 0.5);
+}
+
+.glass {
+  background: rgba(9, 10, 12, 0.72);
+  backdrop-filter: blur(16px);
+}
+
+/* ── buttons ─────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.7rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.985);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-accent {
+  background: var(--color-accent);
+  color: #0a0d02;
+  box-shadow: 0 10px 40px -18px rgba(201, 242, 74, 0.75);
+}
+.btn-accent:hover {
+  background: #d6ff5e;
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-line);
+  color: var(--color-text);
+}
+.btn-ghost:hover {
+  border-color: rgba(201, 242, 74, 0.45);
+  color: var(--color-accent);
+}
+.btn-sm {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.78rem;
+}
+
+/* ── chips & labels ──────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--color-line);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--color-muted);
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.chip-accent {
+  border-color: rgba(201, 242, 74, 0.4);
+  color: var(--color-accent);
+  background: rgba(201, 242, 74, 0.08);
+}
+.eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* ── form fields ─────────────────────────── */
+.field {
+  width: 100%;
+  background: #0a0c0e;
+  border: 1px solid var(--color-line);
+  border-radius: 0.7rem;
+  padding: 0.55rem 0.75rem;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.field:focus {
+  border-color: rgba(201, 242, 74, 0.6);
+  box-shadow: 0 0 0 3px rgba(201, 242, 74, 0.1);
+}
+.field::placeholder {
+  color: #5b636a;
+}
+select.field option {
+  background: #0f1114;
+}
+
+/* ── animations ──────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > * {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.1s; }
+.stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.stagger > *:nth-child(6) { animation-delay: 0.22s; }
+.stagger > *:nth-child(7) { animation-delay: 0.26s; }
+.stagger > *:nth-child(8) { animation-delay: 0.3s; }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #14171b 0%, #1e2228 45%, #14171b 90%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+/* ── decorative ──────────────────────────── */
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 75%);
+}
+
+.thumb-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.thumb:hover .thumb-img {
+  transform: scale(1.06);
+}
+
+input[type="number"]::-webkit-inner-spin-button {
+  opacity: 0.35;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  transition: color 0.2s ease;
+  padding: 0.35rem 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.nav-link:hover {
+  color: var(--color-text);
+}
+.nav-link[data-active="true"] {
+  color: var(--color-text);
+}
+.nav-link[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+}
+

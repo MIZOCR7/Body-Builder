@@ -1,0 +1,6 @@
+{
+  "_note": "Optional online video links. Use this when the clips are hosted outside the repo (for example Google Drive). Add slug: url pairs below. A normal Google Drive share link is fine; it is converted to a direct link automatically.",
+  "_example": {
+    "push-up": "https://drive.google.com/file/d/PASTE_FILE_ID/view?usp=sharing"
+  }
+}
