@@ -2,6 +2,13 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { MUSCLE_LABELS, type Exercise, type Mode } from "@/lib/exercises";
+import {
+  flushQueue,
+  queueRequest,
+  readSnapshot,
+  saveSnapshot,
+  snapshotKey,
+} from "@/lib/offline";
 import { Thumb } from "./Thumb";
 import { VideoPanel } from "./VideoPanel";
 
@@ -37,7 +44,10 @@ export function WorkoutBoard({
   const [diskStatus, setDiskStatus] = useState<"loading" | "ready" | "error">("loading");
   const [toast, setToast] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [finishing, setFinishing] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [offlineNote, setOfflineNote] = useState(false);
   const exerciseKey = exercises.map((exercise) => exercise.slug).join(",");
+  const localKey = snapshotKey(date, day, mode);
 
   const totalSets = useMemo(
     () => exercises.reduce((sum, exercise) => sum + exercise.sets, 0),
@@ -102,17 +112,37 @@ export function WorkoutBoard({
           setEntries(next);
           setStatus(data.session?.status ?? "in_progress");
           setSessionNotes(data.session?.notes ?? "");
+          setOfflineNote(false);
           setDiskStatus("ready");
         },
       )
       .catch(() => {
-        if (!cancelled) setDiskStatus("error");
+        if (cancelled) return;
+        const snapshot = readSnapshot(localKey);
+        if (snapshot) {
+          entriesRef.current = snapshot.entries;
+          setEntries(snapshot.entries);
+          setStatus(snapshot.status);
+          setSessionNotes(snapshot.notes);
+        }
+        // No server: keep training. Every set is kept on this phone.
+        setOfflineNote(true);
+        setDiskStatus("ready");
       });
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [day, mode, date, exerciseKey]);
+  }, [day, mode, date, exerciseKey, reloadKey]);
+
+  // Back online: send what was saved on the phone, then load the server copy.
+  useEffect(() => {
+    const onOnline = () => {
+      void flushQueue().then(() => setReloadKey((value) => value + 1));
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -127,36 +157,40 @@ export function WorkoutBoard({
     };
     entriesRef.current = nextEntries;
     setEntries(nextEntries);
+    saveSnapshot(localKey, {
+      entries: nextEntries,
+      status,
+      notes: sessionNotes,
+    });
     return nextEntries[key];
   }
 
   async function persist(slug: string, setIndex: number, entry: Entry) {
+    const body = {
+      date,
+      day,
+      mode,
+      exerciseSlug: slug,
+      setIndex,
+      reps: entry.reps,
+      resistance: entry.resistance,
+      completed: entry.completed,
+      note: entry.note,
+    };
     try {
       const response = await fetch("/api/log", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          date,
-          day,
-          mode,
-          exerciseSlug: slug,
-          setIndex,
-          reps: entry.reps,
-          resistance: entry.resistance,
-          completed: entry.completed,
-          note: entry.note,
-        }),
+        body: JSON.stringify(body),
       });
       if (!response.ok) {
-        const body = await response.json().catch(() => ({}));
-        throw new Error(body.error ?? "Save failed");
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error ?? "Save failed");
       }
       setToast({ kind: "ok", text: "Saved" });
-    } catch (error) {
-      setToast({
-        kind: "error",
-        text: error instanceof Error ? error.message : "Could not save this entry.",
-      });
+    } catch {
+      queueRequest("/api/log", body);
+      setToast({ kind: "ok", text: "Saved on this phone" });
     }
   }
 
@@ -177,9 +211,19 @@ export function WorkoutBoard({
       });
       if (!response.ok) throw new Error("Could not finish the workout.");
       setStatus("completed");
+      saveSnapshot(localKey, { entries: entriesRef.current, status: "completed", notes: sessionNotes });
       setToast({ kind: "ok", text: "Workout saved" });
     } catch {
-      setToast({ kind: "error", text: "Could not finish the workout. Try again." });
+      queueRequest("/api/session", {
+        action: "complete",
+        date,
+        day,
+        mode,
+        notes: sessionNotes,
+      });
+      setStatus("completed");
+      saveSnapshot(localKey, { entries: entriesRef.current, status: "completed", notes: sessionNotes });
+      setToast({ kind: "ok", text: "Workout saved on this phone" });
     } finally {
       setFinishing(false);
     }
@@ -195,9 +239,13 @@ export function WorkoutBoard({
       });
       if (!response.ok) throw new Error("Could not reopen.");
       setStatus("in_progress");
+      saveSnapshot(localKey, { entries: entriesRef.current, status: "in_progress", notes: sessionNotes });
       setToast({ kind: "ok", text: "Session reopened" });
     } catch {
-      setToast({ kind: "error", text: "Could not reopen the session." });
+      queueRequest("/api/session", { action: "reopen", date, day, mode });
+      setStatus("in_progress");
+      saveSnapshot(localKey, { entries: entriesRef.current, status: "in_progress", notes: sessionNotes });
+      setToast({ kind: "ok", text: "Reopened on this phone" });
     } finally {
       setFinishing(false);
     }
@@ -205,15 +253,20 @@ export function WorkoutBoard({
 
   async function saveNotes() {
     setNotesSaved(true);
+    const body = { action: "notes", date, day, mode, notes: sessionNotes };
     try {
-      await fetch("/api/session", {
+      const response = await fetch("/api/session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "notes", date, day, mode, notes: sessionNotes }),
+        body: JSON.stringify(body),
       });
+      if (!response.ok) throw new Error("Save failed");
+      saveSnapshot(localKey, { entries: entriesRef.current, status, notes: sessionNotes });
       setToast({ kind: "ok", text: "Notes saved" });
     } catch {
-      setToast({ kind: "error", text: "Could not save notes." });
+      queueRequest("/api/session", body);
+      saveSnapshot(localKey, { entries: entriesRef.current, status, notes: sessionNotes });
+      setToast({ kind: "ok", text: "Note saved on this phone" });
     } finally {
       setTimeout(() => setNotesSaved(false), 1800);
     }
@@ -247,7 +300,7 @@ export function WorkoutBoard({
               type="button"
               className="btn btn-accent btn-sm"
               onClick={finish}
-              disabled={finishing || doneSets === 0 || diskStatus !== "ready"}
+              disabled={finishing || doneSets === 0 || (diskStatus !== "ready" && !offlineNote)}
             >
               {finishing ? "Saving…" : "Finish"}
             </button>
@@ -262,9 +315,13 @@ export function WorkoutBoard({
         </div>
       )}
 
-      {diskStatus === "error" && (
-        <div className="rounded-xl border border-ember/40 bg-ember/10 px-4 py-3 text-sm text-ember">
-          Your saved progress did not load. Refresh the page or check the server.
+      {offlineNote && (
+        <div className="flex items-start gap-2.5 rounded-xl border border-sky/30 bg-sky/[0.07] px-4 py-3 text-sm text-sky">
+          <span aria-hidden>⌁</span>
+          <p>
+            No connection to the server. Keep training: every set saves on this phone and syncs when
+            you are back online.
+          </p>
         </div>
       )}
 

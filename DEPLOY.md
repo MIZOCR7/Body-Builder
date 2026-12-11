@@ -46,38 +46,49 @@ The repository is `https://github.com/MIZOCR7/Body-Builder`.
 
 4. Deploy. Open the `.vercel.app` link on your phone and use **Add to Home Screen**.
 
-## 4. Videos on your phone
+## 4. Video hosting (needed for offline)
 
-The MP4 files are too large for a normal GitHub repo, so they are not committed. Pick one:
+The MP4 files are too large for a normal GitHub repo, so they are not committed.
 
-**Option A — Google Drive (what you asked for)**
+**Use Cloudflare R2 (recommended).** It is free for 10 GB and does not charge for downloads.
 
-1. Upload every MP4 to Drive.
-2. Share each file: "Anyone with the link".
-3. Copy the normal share link and add it to `lib/video-links.json`:
+1. Create an R2 bucket, for example `gym-videos`.
+2. Upload every MP4 to the root of the bucket (names must stay `<slug>.mp4`).
+3. Turn on public access (Settings → Public access, or a custom domain).
+4. Add a CORS rule on the bucket:
+   - Allowed origins: `*`
+   - Allowed methods: `GET`
+   - Allowed headers: `*`
+5. In Vercel set `NEXT_PUBLIC_VIDEO_BASE` to the public URL, for example
+   `https://videos.example.com`.
 
-```json
-{
-  "push-up": "https://drive.google.com/file/d/FILE_ID/view?usp=sharing"
-}
-```
+Bunny Storage and Backblaze B2 work the same way: public bucket, CORS on, base URL in the variable.
 
-The app converts it to a direct link. Commit and push; Vercel redeploys.
-Drive can hit a download limit on busy files. If a clip stops playing, use Option B.
+**Google Drive does not work for offline saving.** Playback works while online, but Drive blocks the
+download request the app needs to store a clip on your phone. You can still add Drive links to
+`lib/video-links.json`; the clips then play online only.
 
-**Option B — any static host (best for video)**
+## 5. Offline mode (no internet in the gym)
 
-Upload the files to Cloudflare R2, Backblaze B2, or Bunny, then set one variable:
+The app is a PWA. It saves the pages, the videos, and your sets on the phone.
 
-```
-NEXT_PUBLIC_VIDEO_BASE=https://your-bucket.example.com/videos
-```
+1. On the phone, open the Vercel link in Chrome (Android) or Safari (iPhone).
+2. Add it to the home screen:
+   - Android Chrome: menu → **Add to Home screen** → **Install**.
+   - iPhone Safari: Share → **Add to Home Screen**.
+3. Open the installed app once on Wi-Fi.
+4. Go to **Train** → **Save N videos for offline**. Keep the tab open. It takes a few minutes.
+5. Turn on airplane mode and check: the plan, the videos, and the set buttons must still work.
 
-The app loads `<base>/<slug>.mp4`, for example `.../videos/push-up.mp4`.
+After that, open the app in the gym with no signal. Mark your sets. They are stored on the phone.
+When you are back online, the app sends them to the database automatically.
 
-Until a link exists, the app shows a "Video did not load" card with a YouTube search button.
+Notes:
+- Pages you have opened are saved. Open all 3 days once if you want them all ready.
+- The phone may remove old offline files if storage is low. Saving the videos again fixes it.
+- A private/incognito tab cannot store videos offline.
 
-## 5. The coach
+## 6. The coach
 
 The floating **Coach** button answers questions in text and voice. Voice output uses the phone's
 speech engine. Voice input needs Chrome or Safari; Firefox shows a text-only fallback.
@@ -89,8 +100,9 @@ or photos.
 https://aistudio.google.com/apikey. Gemini keys start with `AIza`. Keep the new key in Vercel and in
 `.env.local` only; never commit it.
 
-## 6. Check after deploy
+## 7. Check after deploy
 
 - Open `/`, `/workout`, `/library`, `/progress`, `/learn`.
 - Mark one set done and reload. The set must still be there.
-- Ask the coach "How did my week go?". It must mention your real numbers.
+- Open the app in airplane mode after saving videos. Videos and set buttons must work.
+- Ask the coach "How did my week go?". It must mention your real numbers (internet needed).

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import type { Mode } from "@/lib/exercises";
+import { rememberMode, rememberModeForSync } from "@/lib/offline";
 
 export function ModeSwitch({
   mode,
@@ -20,20 +21,23 @@ export function ModeSwitch({
   function choose(next: Mode) {
     if (next === optimistic) return;
     setOptimistic(next);
+    rememberMode(next);
     startTransition(async () => {
       try {
-        await fetch("/api/settings", {
+        const response = await fetch("/api/settings", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ mode: next }),
         });
-        if (navigate && day) {
-          router.push(`/workout/${day}?mode=${next}`);
-        }
-        router.refresh();
+        if (!response.ok) rememberModeForSync(next);
       } catch {
-        setOptimistic(mode);
+        // No internet: remember the choice and send it later.
+        rememberModeForSync(next);
       }
+      if (navigate && day) {
+        router.push(`/workout/${day}?mode=${next}`);
+      }
+      router.refresh();
     });
   }
 

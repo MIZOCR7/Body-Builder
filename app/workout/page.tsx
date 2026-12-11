@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ModeSwitch } from "@/components/ModeSwitch";
+import { OfflinePanel } from "@/components/OfflinePanel";
 import { ScheduleEditor } from "@/components/ScheduleEditor";
 import { completedSessions, getMode, getSchedule } from "@/lib/db";
 import { DAYS, WEEKDAYS, todayKey, workoutDayFor } from "@/lib/plan";
@@ -76,6 +77,29 @@ export default async function WorkoutOverviewPage() {
         })}
       </div>
 
+      <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+        <OfflinePanel />
+        <section className="card p-4 sm:p-5">
+          <p className="eyebrow">Progress rules</p>
+          <ul className="mt-2.5 space-y-2 text-sm text-muted">
+            {[
+              "Clean form first. Light load second.",
+              "All reps easy? Add 1–2 reps, not weight.",
+              "Two smooth sessions? Then add a little load.",
+              "Sharp pain? Stop and tell an adult.",
+            ].map((rule) => (
+              <li key={rule} className="flex gap-2">
+                <span className="text-accent">✓</span>
+                <span>{rule}</span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/learn" className="btn btn-ghost btn-sm mt-3 w-full">
+            Safety guide
+          </Link>
+        </section>
+      </div>
+
       <section className="grid gap-2 sm:grid-cols-3">
         {[
           { icon: "🔥", title: "Warm up", text: "5 min easy movement" },
@@ -133,27 +157,22 @@ export default async function WorkoutOverviewPage() {
           </div>
         </section>
 
-        <section className="card p-4 sm:p-5">
-          <p className="eyebrow">Progress rules</p>
-          <ul className="mt-3 space-y-2.5 text-sm text-muted">
-            {[
-              "Clean form first. Light load second.",
-              "All reps easy? Add 1–2 reps, not weight.",
-              "Two sessions in a row felt smooth? Then add a little load.",
-              "Sharp pain? Stop and tell an adult.",
-            ].map((rule) => (
-              <li key={rule} className="flex gap-2">
-                <span className="text-accent">✓</span>
-                <span>{rule}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link href="/learn" className="btn btn-ghost btn-sm">
-              Safety guide
-            </Link>
+        <section className="card flex flex-col justify-between p-4 sm:p-5">
+          <div>
+            <p className="eyebrow">Today</p>
+            <p className="display mt-1 text-lg font-semibold">
+              {todayDay ? DAYS[todayDay as 1 | 2 | 3].title : "Rest day"}
+            </p>
+            <p className="mt-1 text-xs text-muted">
+              {todayDay ? "Warm up, then start." : "Walk, stretch, sleep."}
+            </p>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
             <Link href={`/workout/${todayDay || 1}?mode=${mode}`} className="btn btn-accent btn-sm">
               {todayDay ? "Start today" : "Start next"}
+            </Link>
+            <Link href="/learn" className="btn btn-ghost btn-sm">
+              Safety
             </Link>
           </div>
         </section>

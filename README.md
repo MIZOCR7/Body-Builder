@@ -12,6 +12,7 @@ It keeps your progress, plays short reference videos, and answers questions with
 - **Progress** — weekly bars, a 12-week grid, best reps per exercise, notes, and expandable session history.
 - **Learn & safety** — warm-up, technique, breathing, recovery, sleep and food, progression, and pain signals.
 - **Coach** — floating Gemini assistant with voice input and spoken answers. It reads your saved data.
+- **Offline** — install it on the phone, save the videos, and train with no internet. Sets sync later.
 
 ## Start it
 
@@ -60,6 +61,16 @@ Each exercise plays a short MP4. The list is `lib/video-manifest.json`.
   `<slug>.mp4` files. A normal Google Drive share link works in `video-links.json`.
 
 MP4 files are ignored by git. Posters (`public/videos/posters/`) are committed.
+
+### Offline on a phone
+
+1. Open the site in Chrome (Android) or Safari (iPhone) and add it to the home screen.
+2. Open the app once on Wi-Fi, then go to **Train** and tap **Save N videos for offline**.
+3. The app now opens with no internet. Videos play from the phone, and sets save on the phone.
+4. When the phone has internet again, the app sends the saved sets to the database.
+
+The video host must allow downloads (CORS). Cloudflare R2, Bunny, and Backblaze B2 do. **Google
+Drive does not**, so clips there play online only. See [DEPLOY.md](DEPLOY.md).
 
 Download or refresh all clips:
 
