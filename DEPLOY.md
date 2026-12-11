@@ -50,7 +50,19 @@ The repository is `https://github.com/MIZOCR7/Body-Builder`.
 
 The MP4 files are too large for a normal GitHub repo, so they are not committed.
 
-**Use Cloudflare R2 (recommended).** It is free for 10 GB and does not charge for downloads.
+**Dropbox works.** The app uses direct file links, which allow playback and offline downloads. The
+links are already in `lib/video-links.json` (30 clips from your folder). If you add or replace a
+clip:
+
+1. Upload it to the shared folder, name it `<slug>.mp4`.
+2. In Dropbox, copy the file's own link (Share → Copy link). It looks like
+   `https://www.dropbox.com/scl/fo/<folder>/<fileId>/<name>.mp4?rlkey=<key>&dl=0`.
+3. Replace `www.dropbox.com` with `dl.dropboxusercontent.com` and delete `&dl=0`.
+4. Put that URL in `lib/video-links.json` under the slug.
+
+A folder link alone is not enough. Each video needs its own direct link.
+
+**Cloudflare R2 is another option.** It is free for 10 GB and does not charge for downloads.
 
 1. Create an R2 bucket, for example `gym-videos`.
 2. Upload every MP4 to the root of the bucket (names must stay `<slug>.mp4`).
@@ -65,8 +77,8 @@ The MP4 files are too large for a normal GitHub repo, so they are not committed.
 Bunny Storage and Backblaze B2 work the same way: public bucket, CORS on, base URL in the variable.
 
 **Google Drive does not work for offline saving.** Playback works while online, but Drive blocks the
-download request the app needs to store a clip on your phone. You can still add Drive links to
-`lib/video-links.json`; the clips then play online only.
+download request the app needs to store a clip on your phone. Dropbox direct links do not have this
+problem.
 
 ## 5. Offline mode (no internet in the gym)
 

@@ -1,6 +1,32 @@
 {
-  "_note": "Optional online video links. Use this when the clips are hosted outside the repo (for example Google Drive). Add slug: url pairs below. A normal Google Drive share link is fine; it is converted to a direct link automatically.",
-  "_example": {
-    "push-up": "https://drive.google.com/file/d/PASTE_FILE_ID/view?usp=sharing"
-  }
+  "band-biceps-curl": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AMq-qFlJoYzp0NGt-wRxwaM/band-biceps-curl.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "band-lateral-raise": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AM3ULE_1_20iIZRhC-hpj18/band-lateral-raise.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "band-pull-apart": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/ACphPW4IGUSfxs33wrqDwVk/band-pull-apart.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "band-row": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/ALq52dHGh-s3Sd2pR61v9eI/band-row.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "band-triceps-extension": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AC2HnWcjHlPMyIHh5AZqsl4/band-triceps-extension.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "bird-dog": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AGqXhDw1TBgif3_sP9SsbDg/bird-dog.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "bodyweight-squat": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AGCcKQECfH35wpQEK192Ta8/bodyweight-squat.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "cable-triceps-pushdown": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/APdkbqfkOeP4oUCJj7X0XHI/cable-triceps-pushdown.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "dead-bug": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AD67-QUnqp3YlSXYlauc2oA/dead-bug.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "dumbbell-biceps-curl": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AAk6Wp89agIXIszytPM4pdg/dumbbell-biceps-curl.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "dumbbell-chest-press": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AAUmGdJeX4LV6PsBxdW9Z3A/dumbbell-chest-press.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "dumbbell-lateral-raise": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AHJ68T5y-nopba1qrA_X1MQ/dumbbell-lateral-raise.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "face-pull": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AFlc31wC1TR34vncse-1CPg/face-pull.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "glute-bridge": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AOMoFw8Qc62KiZNYoEZzQG8/glute-bridge.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "goblet-squat": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AGBMdynZ_Ig0kJlvI96eK0g/goblet-squat.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "incline-dumbbell-press": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AIaE-096WdcbIQLgv9Wsx_U/incline-dumbbell-press.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "incline-push-up": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AMbmKNSwCustMvnUgbnyTxE/incline-push-up.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "lat-pulldown": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/ADaio79X0CzV34BPRVvMxx0/lat-pulldown.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "machine-calf-raise": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/ABb-cTsytD4n6shnaiWU-z8/machine-calf-raise.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "machine-shoulder-press": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AA2vkFCj11lfIAr4VGiQJrk/machine-shoulder-press.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "plank": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AB1ThNQzP9RCWnz791f23uE/plank.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "prone-ytw": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AGz3T6ZQIsUDp7b9AiqvaI0/prone-ytw.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "push-up": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AI3ESVWq_yAlmtQzeOVsp6I/push-up.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "reverse-lunge": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AFDKw1mV56Q-yjjFcz2RwsA/reverse-lunge.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "reverse-pec-deck": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AAMPrDWd89d0LZ5ctXzYDGM/reverse-pec-deck.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "romanian-deadlift": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AKTAfNIsYVQ_ZB5mgKOAkNw/romanian-deadlift.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "seated-cable-row": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AEwh2ZHdvC60cMGWpc4R6U8/seated-cable-row.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "standing-calf-raise": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AAdoo0u5t7Ki2fAMQDIC6y8/standing-calf-raise.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "superman": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/AOmVlxHUetscxG1EDvpdhp4/superman.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg",
+  "wall-slides": "https://dl.dropboxusercontent.com/scl/fo/q4gklshamc181bstaqei0/ADF4QgPVeyXQdFTutBI6Ybk/wall-slides.mp4?rlkey=sthwp8tuljyq9c4qhfp3p7pyg"
 }

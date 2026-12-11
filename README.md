@@ -58,7 +58,8 @@ Each exercise plays a short MP4. The list is `lib/video-manifest.json`.
 
 - **Local (development):** files in `public/videos/`, downloaded with yt-dlp.
 - **Hosted:** add URLs to `lib/video-links.json`, or set `NEXT_PUBLIC_VIDEO_BASE` to a folder of
-  `<slug>.mp4` files. A normal Google Drive share link works in `video-links.json`.
+  `<slug>.mp4` files. The 30 clips currently load from Dropbox direct links. Dropbox and R2 allow
+  offline downloads; Google Drive allows online playback only.
 
 MP4 files are ignored by git. Posters (`public/videos/posters/`) are committed.
 
@@ -69,8 +70,9 @@ MP4 files are ignored by git. Posters (`public/videos/posters/`) are committed.
 3. The app now opens with no internet. Videos play from the phone, and sets save on the phone.
 4. When the phone has internet again, the app sends the saved sets to the database.
 
-The video host must allow downloads (CORS). Cloudflare R2, Bunny, and Backblaze B2 do. **Google
-Drive does not**, so clips there play online only. See [DEPLOY.md](DEPLOY.md).
+The video host must allow downloads (CORS). Dropbox direct links, Cloudflare R2, Bunny, and
+Backblaze B2 do. **Google Drive does not**, so clips there play online only. See
+[DEPLOY.md](DEPLOY.md).
 
 Download or refresh all clips:
 
