@@ -97,8 +97,16 @@ The coach reads your saved sessions, streak, schedule, and best reps. It never a
 or photos.
 
 **Important:** the key you pasted in chat is now public. Delete it and make a new one at
-https://aistudio.google.com/apikey. Gemini keys start with `AIza`. Keep the new key in Vercel and in
-`.env.local` only; never commit it.
+https://aistudio.google.com/apikey. New keys start with `AQ.`; both `AQ.` and `AIza` keys work. Keep
+the key in Vercel and in `.env.local` only; never commit it.
+
+**If the coach says the key has no free tier:** the key is valid, but its Google Cloud project has
+no free Gemini tier. Fix one of these:
+
+- Turn on billing for the project at https://aistudio.google.com/billing (Gemini 2.5 Flash is cheap).
+- Create a key in a project that still has the free tier and use that key.
+
+You can change the model with the `GEMINI_MODEL` variable (default `gemini-2.5-flash`).
 
 ## 7. Check after deploy
 

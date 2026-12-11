@@ -122,7 +122,7 @@ export async function POST(request: Request) {
     const snapshot = await dataSnapshot();
     const ai = new GoogleGenAI({ apiKey });
     const result = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
       contents: messages,
       config: {
         systemInstruction: `${SYSTEM}\n\nUSER DATA (live, from the database):\n${snapshot}`,
@@ -139,11 +139,21 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("[coach]", error);
     const status = (error as { status?: number }).status ?? 500;
+    const message = error instanceof Error ? error.message : "";
+    if (message.includes("free tier is not available")) {
+      return NextResponse.json(
+        {
+          error:
+            "The key works, but this Google project has no Gemini free tier. Turn on billing at aistudio.google.com/billing, or use a key from a project with free tier.",
+        },
+        { status: 502 },
+      );
+    }
     if (status === 400 || status === 401 || status === 403) {
       return NextResponse.json(
         {
           error:
-            "The Gemini key was rejected. Create a new key at aistudio.google.com/apikey and update GEMINI_API_KEY.",
+            "Google rejected the request. Check the key in GEMINI_API_KEY at aistudio.google.com/apikey.",
         },
         { status: 502 },
       );
